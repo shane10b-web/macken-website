@@ -206,3 +206,23 @@ h1 em,h2 em{font-weight:400;color:#f3ce92}
   .opening,.reveal,.world section{padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}
 }
 .copy-feedback{display:block;color:var(--gold);font-size:12px;margin-top:8px}
+
+.games-section{background:radial-gradient(ellipse at 50% 38%,#3b4244,#182630 66%)}
+.dash-machine{width:min(100%,457px);margin:auto;padding:10px;border:1px solid #c7a77d74;border-radius:20px;background:#0d1b23;box-shadow:0 24px 70px #060c1477;text-align:left}
+.dash-hud{min-height:42px;display:flex;align-items:center;gap:8px 14px;padding:0 6px 7px;color:#cebd9d;font-size:11px;font-weight:800;flex-wrap:wrap}
+.dash-hud strong{margin-left:3px;color:#ffedc7;font-variant-numeric:tabular-nums}
+.dash-hud button{margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:4px 9px;min-height:31px;color:#f6d99f}
+.dash-arena{position:relative;border:1px solid #edca8950;border-radius:13px;overflow:hidden;background:#1a2c3b;outline:none}
+.dash-arena canvas{display:block;width:100%;height:auto;aspect-ratio:480 / 570}
+.dash-running canvas{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.dash-overlay{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:clamp(10px,4vw,30px) 9px;background:linear-gradient(#12202b80,transparent 78%);text-align:center}
+.dash-card{width:min(100%,310px);padding:clamp(12px,4vw,23px);border:1px solid #e4c28480;border-radius:13px;background:#111f2af2;box-shadow:0 12px 30px #10182077}
+.dash-card .dash-place{margin:0;color:#edca89;letter-spacing:.16em;font-size:8px;font-weight:800}
+.dash-card h3{font:400 clamp(25px,5.5vw,40px)/1 var(--display);margin:7px 0;color:#fff0d5}
+.dash-card p{margin:8px 0 13px;color:#e1d4bb;font-size:12px}
+.dash-controls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px;margin-top:8px}
+.dash-controls button{min-height:44px;background:#22303a;border:1px solid #d6b57b58;border-radius:8px;color:#ffdea3;font-weight:800;touch-action:manipulation}
+.dash-controls button:not(:disabled):is(:hover,:active){background:#574839}
+.dash-controls button:disabled{opacity:.48;cursor:default}
+.dash-instructions{max-width:410px;margin:13px auto 0;color:#ded3bc;font-size:12px}
+@media(max-width:430px){.dash-hud{gap:5px 9px}.dash-card .gold-button{min-height:42px}}

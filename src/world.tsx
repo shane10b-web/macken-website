@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { useReducedMotion } from 'motion/react'
 import * as motion from 'motion/react-m'
 import { Landscape, Snow, Star, TreeArt } from './art'
+import { EllieGame } from './ellie'
 
 const email = 'laoise@macken.ie'
 const url = 'https://macken.ie/'
@@ -232,7 +233,7 @@ export function World({heading,chime,replay}:{heading:RefObject<HTMLHeadingEleme
       <div className="eyebrow"><Star size={14}/> THE CHRISTMAS WORLD</div>
       <h1 ref={heading} tabIndex={-1}>Welcome to <em>Macken.ie.</em></h1>
       <p>A very small corner of the internet with some very big possibilities.</p>
-      <nav aria-label="Christmas world"><a href="#tree">The tree</a><a href="#globe">Snow globe</a><a href="#certificate">Certificate</a><a href="#post">North Pole post</a></nav>
+      <nav aria-label="Christmas world"><a href="#tree">The tree</a><a href="#globe">Snow globe</a><a href="#certificate">Certificate</a><a href="#post">North Pole post</a><a href="#games">Games</a></nav>
     </motion.section>
     <section id="tree" className="chapter tree-section">
       <div className="chapter-heading"><div className="eyebrow"><Star size={14}/> THE CHRISTMAS TREE</div><h2>Branching out.</h2><p>Open the five baubles to see where your domain could take you.</p></div>
@@ -259,6 +260,7 @@ export function World({heading,chime,replay}:{heading:RefObject<HTMLHeadingEleme
       <div className="email-panel"><p>{email}</p><CopyButton/><small>Once email forwarding is configured, messages sent here can arrive in your existing inbox.</small></div>
       <div className="letter-grid">{letters.map(([title,body],i)=><button key={title} className="letter" aria-expanded={letter===i} onClick={()=>{setLetter(letter===i?null:i);chime()}}><span className="letter-icon" aria-hidden="true">✉</span><span>{title}</span>{letter===i&&<motion.small initial={reduce?false:{opacity:0}} animate={{opacity:1}}>{body}</motion.small>}</button>)}</div>
     </section>
+    <EllieGame/>
     <section className="closing">
       <Landscape closing/><Snow count={24}/>
       <div className="closing-copy"><div className="eyebrow"><Star size={18}/></div><h2>Merry Christmas,<br/><em>Laoise.</em></h2><p>Most people get socks.<br/>You got an entire domain.</p><p>Use it wisely. Or don’t. It’s yours.</p><p className="signature">Love,<br/>Your Secret Santa 🎅</p><button className="outline-button" onClick={replay}>Unwrap it again</button></div>
