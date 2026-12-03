@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { Star } from './art'
 import { paintStreet, type Street } from './ellie-art'
 
+import { TeaSteward } from './tea-steward'
+
 type Mode = 'ready' | 'running' | 'paused' | 'caught'
 type Run = Street & { target: number; airborne: number; nextRow: number; stars: number }
 const chaseReports = [
@@ -223,5 +225,6 @@ export function EllieGame() {
       </div>
     </div>
     <p id="dash-instructions" className="dash-instructions">Swipe left or right to change lanes. Tap or swipe up to jump. On a keyboard, use the arrows or space.</p>
+    <TeaSteward/>
   </section>
 }
