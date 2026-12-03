@@ -226,3 +226,5 @@ h1 em,h2 em{font-weight:400;color:#f3ce92}
 .dash-controls button:disabled{opacity:.48;cursor:default}
 .dash-instructions{max-width:410px;margin:13px auto 0;color:#ded3bc;font-size:12px}
 @media(max-width:430px){.dash-hud{gap:5px 9px}.dash-card .gold-button{min-height:42px}}
+.snowman-note{max-width:min(70vw,280px)}
+.footer-accounts{margin-top:9px}

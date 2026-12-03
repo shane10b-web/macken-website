@@ -4,6 +4,13 @@ import * as motion from 'motion/react-m'
 import { Landscape, Snow, Star, TreeArt } from './art'
 import { EllieGame } from './ellie'
 
+const snowmanReplies = [
+  'Finally, a website with proper snow coverage.',
+  'I asked for a .ie domain. They offered me .ice.',
+  'My terms are simple. No meetings above zero.',
+  'Please tell Ellie the carrots are for decorative use.',
+]
+
 const email = 'laoise@macken.ie'
 const url = 'https://macken.ie/'
 const ornaments = [
@@ -128,7 +135,7 @@ function Globe() {
       </div>
       <span className="globe-base"><span>MACKEN · WINTER EDITION</span></span>
     </button>
-    <p>Shake things up. It’s your domain now.</p>
+    <p role="status">{jolt >= 5 ? 'Met Éireann has issued a Status Ellie snow warning.' : 'Shake things up. It’s your domain now.'}</p>
     <span className="sr-only" role="status">{announcement}</span>
   </div>
 }
@@ -218,7 +225,7 @@ export function World({heading,chime,replay}:{heading:RefObject<HTMLHeadingEleme
   const [selected,setSelected]=useState<number|null>(null)
   const [visited,setVisited]=useState<number[]>([])
   const [letter,setLetter]=useState<number|null>(null)
-  const [snowman,setSnowman]=useState(false)
+  const [snowmanVisits,setSnowmanVisits]=useState(0)
   const lit=visited.length===ornaments.length
   const ornament=selected===null ? null : ornaments[selected]
 
@@ -264,9 +271,9 @@ export function World({heading,chime,replay}:{heading:RefObject<HTMLHeadingEleme
     <section className="closing">
       <Landscape closing/><Snow count={24}/>
       <div className="closing-copy"><div className="eyebrow"><Star size={18}/></div><h2>Merry Christmas,<br/><em>Laoise.</em></h2><p>Most people get socks.<br/>You got an entire domain.</p><p>Use it wisely. Or don’t. It’s yours.</p><p className="signature">Love,<br/>Your Secret Santa 🎅</p><button className="outline-button" onClick={replay}>Unwrap it again</button></div>
-      <button className="snowman" aria-label="Say hello to the snowman" onClick={()=>{setSnowman(!snowman);chime()}}><svg viewBox="0 0 65 77" width="58" aria-hidden="true"><path d="m42 53 17-16m-40 19L6 42" stroke="#bea174" strokeWidth="2"/><circle cx="32" cy="53" r="20" fill="#d9e4db"/><circle cx="32" cy="27" r="14" fill="#f1f0d9"/><path d="M17 19h30M23 18V7h18v11" stroke="#53373a" strokeWidth="5"/><path d="m21 38 22 2-1 5-22-2z" fill="#ae4946"/><circle cx="28" cy="25" r="1.5"/><circle cx="37" cy="25" r="1.5"/><path d="m33 28 10 3-10 2z" fill="#bf7044"/></svg></button>
-      {snowman&&<div className="snowman-note" role="status">Finally, a website with proper snow coverage.</div>}
+      <button className="snowman" aria-label="Say hello to the snowman" onClick={()=>{setSnowmanVisits(visits=>visits+1);chime()}}><svg viewBox="0 0 65 77" width="58" aria-hidden="true"><path d="m42 53 17-16m-40 19L6 42" stroke="#bea174" strokeWidth="2"/><circle cx="32" cy="53" r="20" fill="#d9e4db"/><circle cx="32" cy="27" r="14" fill="#f1f0d9"/><path d="M17 19h30M23 18V7h18v11" stroke="#53373a" strokeWidth="5"/><path d="m21 38 22 2-1 5-22-2z" fill="#ae4946"/><circle cx="28" cy="25" r="1.5"/><circle cx="37" cy="25" r="1.5"/><path d="m33 28 10 3-10 2z" fill="#bf7044"/></svg></button>
+      {snowmanVisits>0&&<div className="snowman-note" role="status">{snowmanReplies[(snowmanVisits-1)%snowmanReplies.length]}</div>}
     </section>
-    <footer className="world-footer"><span>Christmas 2026 · Made for Laoise</span><details><summary>Corporate disclaimer</summary><p>Santa’s Department of Digital Acquisitions accepts no liability for excessive surname pride, imprudent mince pie spending, or the sudden urge to put “CEO” on a business card.</p></details></footer>
+    <footer className="world-footer"><span>Christmas 2026 · Made for Laoise</span><details><summary>Corporate disclaimer</summary><p>Santa’s Department of Digital Acquisitions accepts no liability for excessive surname pride, imprudent mince pie spending, or the sudden urge to put “CEO” on a business card.</p><details className="footer-accounts"><summary>North Pole expense claim</summary><p>Gift wrapping: one ribbon. Research: three mince pies. Witness: Ellie, who has declined to comment.</p></details></details></footer>
   </main>
 }

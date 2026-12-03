@@ -4,6 +4,12 @@ import { paintStreet, type Street } from './ellie-art'
 
 type Mode = 'ready' | 'running' | 'paused' | 'caught'
 type Run = Street & { target: number; airborne: number; nextRow: number; stars: number }
+const chaseReports = [
+  'Ellie got caught!',
+  'The bollard has retained a solicitor.',
+  'Ellie blames the headwind.',
+  'The chaser has requested a tea break.',
+]
 const BEST = 'macken-ellie-best'
 const CONTACT = .105
 const JUMP_TIME = .85
@@ -38,6 +44,7 @@ export function EllieGame() {
   const [stars, setStars] = useState(0)
   const [best, setBest] = useState(readBest)
   const [newBest, setNewBest] = useState(false)
+  const [finishedRuns, setFinishedRuns] = useState(0)
   const canvas = useRef<HTMLCanvasElement>(null)
   const arena = useRef<HTMLDivElement>(null)
   const action = useRef<HTMLButtonElement>(null)
@@ -157,6 +164,7 @@ export function EllieGame() {
           try { localStorage.setItem(BEST,String(total)) } catch { /* play without storage */ }
         }
         touch.current=null
+        setFinishedRuns(count=>count+1)
         setMode('caught')
         return
       }
@@ -202,7 +210,7 @@ export function EllieGame() {
         {mode!=='running' && <div className="dash-overlay">
           <div className="dash-card">
             <p className="dash-place">DUBLIN QUAYS · CHRISTMAS EVE</p>
-            <h3>{mode==='caught'?'Ellie got caught!':mode==='paused'?'Taking a breather?':'Ready, Ellie?'}</h3>
+            <h3>{mode==='caught'?chaseReports[(finishedRuns-1)%chaseReports.length]:mode==='paused'?'Taking a breather?':'Ready, Ellie?'}</h3>
             <p role="status">{mode==='caught'?`${score} points · ${stars} ${stars===1?'star':'stars'}${newBest?' · New best!':''}`:mode==='paused'?'The quays can wait.':'Dodge roadblocks and collect Christmas stars.'}</p>
             <button ref={action} className="gold-button" type="button" onClick={begin}>{mode==='caught'?'Run again':mode==='paused'?'Resume run':'Start the chase'} <span aria-hidden="true">→</span></button>
           </div>
